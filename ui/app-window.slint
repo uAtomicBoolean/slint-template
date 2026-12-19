@@ -1,0 +1,50 @@
+import { Button } from "std-widgets.slint";
+
+
+export component AppWindow inherits Window {
+    in-out property <int> count: 0;
+    callback increment();
+    callback decrement();
+    callback reset();
+    title: "Slint template";
+    preferred-width: 1280px;
+    preferred-height: 720px;
+
+    VerticalLayout {
+        alignment: center;
+        cross-axis-alignment: center;
+        spacing: 24px;
+
+        Text {
+            text: count;
+            font-size: 65px;
+        }
+
+        HorizontalLayout {
+            spacing: 12px;
+
+            Button {
+                text: "-";
+                primary: true;
+                clicked => {
+                    decrement();
+                }
+            }
+
+            Button {
+                text: "Reset";
+                clicked => {
+                    reset();
+                }
+            }
+
+            Button {
+                text: "+";
+                primary: true;
+                clicked => {
+                    increment();
+                }
+            }
+        }
+    }
+}
