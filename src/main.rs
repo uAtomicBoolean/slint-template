@@ -15,7 +15,7 @@ mod logging;
 mod ui {
     slint::include_modules!();
 }
-use ui::*;
+use ui::AppWindow;
 
 fn main() -> Result<(), slint::PlatformError> {
     logging::init();

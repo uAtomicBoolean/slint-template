@@ -44,7 +44,7 @@ pub fn run(window: AppWindow) -> Result<(), slint::PlatformError> {
 impl App {
     /// Lets each feature turn the callbacks of its component into messages.
     fn bind(&self) {
-        self.counter.bind(&self.window);
+        counter::Counter::bind(&self.window);
     }
 
     /// Sends a message to the app. Can be called from any thread.
@@ -69,6 +69,10 @@ impl App {
     }
 
     /// Hands a message to its feature, then refreshes the view of that feature only if necessary.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "Messages might carry own data."
+    )]
     fn update(&mut self, msg: Message) {
         match msg {
             Message::Counter(msg) => {
