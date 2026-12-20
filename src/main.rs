@@ -17,8 +17,8 @@ mod ui {
 }
 use ui::AppWindow;
 
-fn main() -> Result<(), slint::PlatformError> {
-    logging::init();
+fn main() -> anyhow::Result<()> {
+    logging::init()?;
 
     let window = AppWindow::new()?;
 

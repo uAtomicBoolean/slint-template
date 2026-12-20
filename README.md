@@ -12,7 +12,7 @@ Its comes with :
 
 ## How to use
 
-Rename the project in the `Cargo.toml` file and in the default logging filter in `src/logging.rs`.
+Rename the project in the `Cargo.toml` file
 
 Check for all `TEMPLATE:` comments. They guide you through the project's configuration after creating your project from
 this template.

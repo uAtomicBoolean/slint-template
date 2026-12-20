@@ -1,5 +1,6 @@
 use crate::counter;
 use crate::ui::AppWindow;
+use anyhow::Context;
 use slint::ComponentHandle;
 use std::cell::RefCell;
 
@@ -22,7 +23,7 @@ pub struct App {
 
 /// Entry point: wires each feature to its component, shows the components, then runs the event
 /// loop until the app quits.
-pub fn run(window: AppWindow) -> Result<(), slint::PlatformError> {
+pub fn run(window: AppWindow) -> anyhow::Result<()> {
     let app = App {
         window,
         counter: counter::Counter::default(),
@@ -38,7 +39,7 @@ pub fn run(window: AppWindow) -> Result<(), slint::PlatformError> {
 
     drop(APP.take());
 
-    result
+    result.context("Error while running or entering the event loop.")
 }
 
 impl App {
@@ -58,6 +59,8 @@ impl App {
             APP.with_borrow_mut(|app| {
                 if let Some(app) = app {
                     app.update(msg);
+                } else {
+                    tracing::warn!(?msg, "Message dropped as the app is not initialized.");
                 }
             });
         });

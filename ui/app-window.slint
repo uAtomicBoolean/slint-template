@@ -2,7 +2,7 @@ import { Button } from "std-widgets.slint";
 
 
 export component AppWindow inherits Window {
-    in-out property <int> count: 0;
+    in property <int> count: 0;
     callback increment();
     callback decrement();
     callback reset();

@@ -42,3 +42,37 @@ impl Counter {
         window.set_count(self.count);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{Counter, Message};
+
+    #[test]
+    fn increment_increments_the_count() {
+        let mut counter = Counter::default();
+
+        assert!(counter.update(Message::Increment));
+        assert_eq!(counter.count, 1);
+
+        assert!(counter.update(Message::Increment));
+        assert_eq!(counter.count, 2);
+    }
+
+    #[test]
+    fn decrement_decrements_the_count() {
+        let mut counter = Counter::default();
+
+        assert!(counter.update(Message::Decrement));
+        assert_eq!(counter.count, -1);
+    }
+
+    #[test]
+    fn reset_clears_the_count() {
+        let mut counter = Counter::default();
+        counter.update(Message::Increment);
+        counter.update(Message::Increment);
+
+        assert!(counter.update(Message::Reset));
+        assert_eq!(counter.count, 0);
+    }
+}
