@@ -12,7 +12,7 @@ Its comes with :
 
 ## How to use
 
-Rename the project in the `Cargo.toml` file
+- Rename the project in the `Cargo.toml` file.
+- Remove the counter example once you understood how the template works.
+- Rename the slint window.
 
-Check for all `TEMPLATE:` comments. They guide you through the project's configuration after creating your project from
-this template.

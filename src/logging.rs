@@ -1,8 +1,6 @@
 use tracing_subscriber::EnvFilter;
 use tracing_subscriber::fmt::time::ChronoLocal;
 
-// TEMPLATE: change the levels below to make them fit your application.
-//
 // `warn` for the dependencies, and a level for this crate derived from its package name, so that
 // renaming the project in `Cargo.toml` is enough.
 fn default_filter() -> String {
