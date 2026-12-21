@@ -52,6 +52,9 @@ impl App {
     ///
     /// The message is handled on the UI thread, at the next turn of the event loop. It is never
     /// handled during the call, so `send` can be called from anywhere, `App::update` included.
+    ///
+    /// The template does not throttle anything: pacing belongs to the thread that produces the
+    /// messages, with whatever timeout or rate limit it needs.
     pub fn send(msg: impl Into<Message>) {
         let msg = msg.into();
 
@@ -89,5 +92,18 @@ impl App {
     /// Shows the initial state of every feature. Called once, before the event loop starts.
     fn view(&self) {
         self.counter.view(&self.window);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Message;
+
+    /// Messages cross threads, so they must stay `Send`: no `Rc`, `ModelRc` or component handle.
+    #[test]
+    fn messages_can_be_sent_from_another_thread() {
+        fn assert_send<T: Send>() {}
+
+        assert_send::<Message>();
     }
 }
